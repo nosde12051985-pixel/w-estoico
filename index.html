@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <title>w_estoico — Blindagem, Caráter & Virtude</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141417;
+      --surface-2: #1c1c21;
+      --gold: #d4af37;
+      --gold-dim: #9c7f22;
+      --text: #f2f2f2;
+      --muted: #9a9aa6;
+      --danger: #b83232;
+      --success: #2e8b57;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+    header {
+      position: relative;
+      background: linear-gradient(to bottom, rgba(11,11,12,0.58), rgba(11,11,12,0.98)),
+                  url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      padding: 36px 20px 28px;
+      border-bottom: 1px solid #26262c;
+      text-align: center;
+    }
+    .brand { font-size: 2rem; font-weight: 800; letter-spacing: 2.5px; color: var(--gold); text-transform: uppercase; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 6px; max-width: 560px; margin-inline: auto; line-height: 1.45; }
+    .status-badge {
+      display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+      background: rgba(212,175,55,0.12); border: 1px solid var(--gold-dim); color: var(--gold);
+    }
+    .status-badge.unlocked { background: rgba(46,139,87,0.18); border-color: var(--success); color: #6ee7a8; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 18px; }
+
+    .unlock-box {
+      background: linear-gradient(135deg, #191815, #121215);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .unlock-box h2 { font-size: 1.08rem; color: var(--gold); margin-bottom: 6px; }
+    .unlock-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+    .btn-whats {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--gold); color: #0b0b0c; font-weight: 800; padding: 13px 16px;
+      border-radius: 10px; font-size: 0.96rem; transition: 0.2s;
+    }
+    .btn-whats:hover { filter: brightness(1.08); }
+
+    .code-row { display: flex; gap: 8px; margin-top: 12px; }
+    .code-row input {
+      flex: 1; background: #0d0d10; border: 1px solid #2e2e36; color: var(--text);
+      padding: 11px 12px; border-radius: 8px; font-size: 0.92rem; text-transform: uppercase;
+    }
+    .code-row button {
+      background: var(--surface-2); color: var(--gold); border: 1px solid var(--gold-dim);
+      padding: 0 18px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .msg { font-size: 0.82rem; margin-top: 8px; }
+
+    .phase-label {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold);
+      margin-bottom: 8px; font-weight: 700;
+    }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap; background: var(--surface); color: var(--muted);
+      border: 1px solid #25252b; padding: 10px 14px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: #0b0b0c; border-color: var(--gold); font-weight: 800; }
+
+    .module-banner {
+      position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px;
+      min-height: 155px; display: flex; align-items: flex-end; padding: 18px;
+      background-size: cover; background-position: center; border: 1px solid #292930;
+    }
+    .module-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,11,12,0.96), rgba(11,11,12,0.22));
+    }
+    .module-banner-content { position: relative; z-index: 1; }
+    .module-banner h3 { font-size: 1.22rem; color: #fff; margin-top: 3px; }
+    .module-banner span { font-size: 0.78rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .card {
+      background: var(--surface); border: 1px solid #24242a; border-radius: 12px;
+      padding: 16px; margin-bottom: 12px; position: relative;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge-free { font-size: 0.72rem; font-weight: 700; color: #6ee7a8; background: rgba(46,139,87,0.15); padding: 3px 8px; border-radius: 6px; }
+    .badge-pro { font-size: 0.72rem; font-weight: 700; color: var(--gold); background: rgba(212,175,55,0.15); padding: 3px 8px; border-radius: 6px; }
+    .card h4 { font-size: 1rem; color: #fff; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: #c7c7d1; line-height: 1.52; }
+
+    .locked-overlay {
+      margin-top: 8px; padding: 14px; border-radius: 8px; background: #101013;
+      border: 1px dashed #383842; text-align: center;
+    }
+    .locked-overlay p { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+    .locked-overlay a {
+      display: inline-block; background: var(--gold); color: #0b0b0c; font-weight: 800;
+      font-size: 0.82rem; padding: 8px 14px; border-radius: 8px; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">w_estoico</div>
+    <p class="subtitle">Blindagem emocional, análise de caráter, prevenção jurídica e valorização da mulher virtuosa.</p>
+    <div id="statusBadge" class="status-badge">VERSÃO GRATUITA • 50 DICAS LIBERADAS</div>
+  </header>
+
+  <div class="container">
+    <div id="unlockBox" class="unlock-box">
+      <h2>Desbloqueie o Pacote Completo — R$ 29,90 (Acesso Vitalício)</h2>
+      <p>Libere agora todas as 50 análises estratégicas exclusivas dos 10 módulos em pagamento único direto via WhatsApp.</p>
+      <a class="btn-whats" target="_blank"
+         href="https://wa.me/5551993533312?text=Ol%C3%A1!%20Quero%20adquirir%20o%20Pacote%20Completo%20do%20app%20w_estoico%20(10%20M%C3%B3dulos)%20por%20R%24%2029%2C90%20e%20receber%20meu%20c%C3%B3digo%20de%20libera%C3%A7%C3%A3o.">
+        Comprar Pacote Único por R$ 29,90 via WhatsApp
+      </a>
+      <div class="code-row">
+        <input type="text" id="codeInput" placeholder="Digite seu código de acesso" />
+        <button onclick="validateCode()">Liberar</button>
+      </div>
+      <div id="feedbackMsg" class="msg"></div>
+    </div>
+
+    <div class="phase-label">Jornada Estratégica (Arraste as abas para navegar)</div>
+    <div id="tabs" class="tabs"></div>
+    <div id="moduleView"></div>
+  </div>
+
+  <script>
+    const ACCESS_CODE = "ESTOICO2026";
+    const WHATS_LINK = "https://wa.me/5551993533312?text=Ol%C3%A1!%20Quero%20adquirir%20o%20Pacote%20Completo%20do%20app%20w_estoico%20(10%20M%C3%B3dulos)%20por%20R%24%2029%2C90%20e%20receber%20meu%20c%C3%B3digo%20de%20libera%C3%A7%C3%A3o.";
+
+    const MODULES = [
+      {
+        id: "carater",
+        phase: "ETAPA 1 • DIAGNÓSTICO DE ÍNDOLE",
+        tab: "1. Sinais de Caráter",
+        title: "Como Conhecer o Verdadeiro Caráter Antes de Assumir Compromisso",
+        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Tratamento a quem não tem poder sobre ela", d: "Observe como ela trata garçons, porteiros, motoristas e subordinados. Gentileza seletiva apenas com quem lhe traz vantagens denuncia falsidade.", pro: false },
+          { t: "2. Reação ao ouvir um 'não'", d: "Quando você estabelece um limite saudável, uma mulher íntegra respeita; a manipuladora usa silêncio punitivo, drama ou chantagem emocional.", pro: false },
+          { t: "3. Coerência entre discurso e atitudes", d: "Não avalie promessas feitas no entusiasmo inicial, mas o cumprimento constante de pequenos acordos, horários e palavra empenhada.", pro: false },
+          { t: "4. Como ela fala sobre ex-parceiros e amigos", d: "Se todos os ex-namorados, chefes e amigas anteriores eram 'loucos' ou 'culpados', ela não assume responsabilidade pelos próprios erros.", pro: false },
+          { t: "5. Postura sob estresse e frustração", d: "O caráter real aparece quando um plano falha ou surge um imprevisto: ela busca soluções com calma ou explode e culpa você?", pro: false },
+          { t: "6. Relação com os próprios pais e família", d: "A forma como ela trata pai e mãe no dia a dia antecipa exatamente como ela tratará você após passar a fase da paixão.", pro: true },
+          { t: "7. Histórico de amizades duradouras", d: "Pessoas sem caráter trocam de círculo social constantemente porque ninguém suporta conviver com suas intrigas por muito tempo.", pro: true },
+          { t: "8. Capacidade de pedir desculpas sinceras", d: "Observe se ela reconhece falhas e muda o comportamento ou se distorce os fatos para sempre sair como vítima da história.", pro: true },
+          { t: "9. Discrição e lealdade com segredos", d: "Se ela expõe a intimidade e os defeitos das amigas para você, certamente exporá os seus problemas para terceiros.", pro: true },
+          { t: "10. O teste do tempo sem pressa", d: "Ninguém sustenta uma máscara por mais de 6 a 12 meses de convivência real. Nunca tome decisões definitivas antes desse prazo.", pro: true }
+        ]
+      },
+      {
+        id: "interesse",
+        phase: "ETAPA 1 • DIAGNÓSTICO DE ÍNDOLE",
+        tab: "2. Alerta de Interesse",
+        title: "10 Sinais de Mulher Interesseira ou Oportunista",
+        image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Ausência total de reciprocidade", d: "Ela aceita tudo o que você paga e proporciona, mas nunca oferece sequer um gesto simples de retribuição ou consideração.", pro: false },
+          { t: "2. Sondagem precoce sobre bens e renda", d: "Perguntas disfarçadas logo nos primeiros encontros sobre quanto você ganha, modelo do carro, bairro onde mora ou imóveis.", pro: false },
+          { t: "3. Afeto condicionado ao gasto financeiro", d: "O carinho e a disponibilidade dela aumentam quando há presentes ou jantares caros e esfriam em programas simples.", pro: false },
+          { t: "4. Vitimismo financeiro recorrente", d: "Sempre surge uma conta atrasada, um celular quebrado ou uma emergência urgente esperando que você se ofereça para pagar.", pro: false },
+          { t: "5. Mentalidade de 'meu dinheiro é meu, o seu é nosso'", d: "Ela guarda ou gasta a própria renda apenas consigo mesma enquanto espera que você banque integralmente o casal.", pro: false },
+          { t: "6. Comparação constante com a vida de outras pessoas", d: "Insinuações frequentes sobre viagens, bolsas ou presentes que amigas ganharam dos parceiros para induzir você a gastar.", pro: true },
+          { t: "7. Desinteresse pelos seus projetos e batalhas", d: "Ela quer usufruir do resultado do seu trabalho, mas não demonstra apoio real nem paciência nos momentos em que você precisa focar.", pro: true },
+          { t: "8. Pressa suspeita para morar junto ou formalizar", d: "Insistência rápida em dividir o mesmo teto ou misturar finanças antes mesmo de vocês construírem confiança sólida.", pro: true },
+          { t: "9. Desprezo por ambientes ou hábitos simples", d: "Desconforto visível quando o encontro não envolve status, ostentação ou locais caros para exibir em fotos.", pro: true },
+          { t: "10. Uso da intimidade como moeda de troca", d: "Aproximação ou afastamento íntimo usado estrategicamente para conseguir favores, compras ou concessões.", pro: true }
+        ]
+      },
+      {
+        id: "filhos",
+        phase: "ETAPA 2 • ESTRUTURA E REALIDADE",
+        tab: "3. Filhos vs. Sem Filhos",
+        title: "Mulher com Filho ou Sem Filho: 10 Raciocínios Práticos",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Prioridade constantemente dividida", d: "Os filhos sempre serão a prioridade número um de uma mãe. O parceiro ocupará um segundo plano em tempo, atenção e urgências.", pro: false },
+          { t: "2. Vínculo permanente com o ex-parceiro", d: "A presença de um filho mantém o pai biológico na rotina por anos (visitas, pensão, decisões), trazendo desgastes caso a relação seja mal resolvida.", pro: false },
+          { t: "3. Responsabilidade sem autoridade", d: "Muitas vezes espera-se apoio financeiro e logístico do padrasto, mas sem autoridade real para educar ou impor limites.", pro: false },
+          { t: "4. Impacto financeiro direto e indireto", d: "A vida a dois envolve orçamento compartilhado e moradia; o padrão de vida do casal será diretamente afetado pelos custos das crianças.", pro: false },
+          { t: "5. Perda de espontaneidade e liberdade", d: "Viagens, saídas noturnas e momentos a sós dependem de horários escolares, saúde dos filhos e rede de apoio.", pro: false },
+          { t: "6. Risco de vínculo unilateral com as crianças", d: "Você cria afeto diário pelos enteados, mas se a relação acabar, não possui direitos legais e perde o contato abruptamente.", pro: true },
+          { t: "7. Conflitos de valores na educação", d: "Divergências sobre disciplina, rotina, alimentação e telas surgem logo no início da convivência e desgastam o casal.", pro: true },
+          { t: "8. Rejeição ou resistência por parte dos filhos", d: "Crianças e adolescentes podem enxergar o novo parceiro como invasor, criando um ambiente doméstico hostil.", pro: true },
+          { t: "9. Aceleração forçada das etapas", d: "Enquanto casais sem filhos namoram com calma, a presença de crianças cobra postura familiar e obrigações muito cedo.", pro: true },
+          { t: "10. Expectativa de salvador ou provedor", d: "Há o risco de a mulher buscar suporte financeiro e estrutura para criar os filhos em vez de admiração genuína por você.", pro: true }
+        ]
+      },
+      {
+        id: "leis",
+        phase: "ETAPA 2 • ESTRUTURA E REALIDADE",
+        tab: "4. Blindagem Jurídica",
+        title: "10 Situações Legais que Exigem Prudência e Prevenção",
+        image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. União Estável sem contrato de bens", d: "Morar junto sem escritura de separação total aplica automaticamente a comunhão parcial, dividindo tudo o que for adquirido na união.", pro: false },
+          { t: "2. Medidas Protetivas de urgência", d: "Podem ser concedidas liminarmente com base apenas no relato inicial, afastando o homem do próprio lar sem defesa prévia.", pro: false },
+          { t: "3. Pensão por paternidade socioafetiva", d: "Assumir publicamente o papel de pai de um enteado pode gerar obrigação judicial de pagar pensão até a maioridade ou faculdade.", pro: false },
+          { t: "4. Prisão civil por dívida de pensão", d: "O atraso de pensão alimentícia gera prisão em regime fechado, além de bloqueio de contas, CNH e passaporte.", pro: false },
+          { t: "5. Violência psicológica e patrimonial", d: "Discussões acaloradas ou bloqueio de cartão adicional podem ser enquadrados criminalmente na delegacia.", pro: false },
+          { t: "6. Alienação parental e restrição de visitas", d: "A mãe pode criar barreiras emocionais e geográficas entre pai e filho enquanto processos judiciais se arrastam por anos.", pro: true },
+          { t: "7. Pensão alimentícia para ex-companheira", d: "Se ela deixou de trabalhar na união, o juiz pode fixar alimentos transitórios por 1 a 3 anos até sua recolocação.", pro: true },
+          { t: "8. Perda da posse do imóvel residencial", d: "Mesmo que o imóvel seja bem particular comprado antes da relação, o homem pode ter de sair para manter os filhos na residência.", pro: true },
+          { t: "9. Acusações sem vestígios físicos", d: "Em crimes contra a dignidade sexual, a palavra da suposta vítima tem alto peso probatório, gerando graves riscos em separações litigiosas.", pro: true },
+          { t: "10. Partilha de dívidas contraídas na união", d: "Dívidas feitas pela parceira durante a convivência presumem-se em benefício da família e podem atingir o patrimônio do homem.", pro: true }
+        ]
+      },
+      {
+        id: "virtuosa",
+        phase: "ETAPA 3 • VALORIZAÇÃO DA VIRTUDE",
+        tab: "5. Mulher Virtuosa",
+        title: "10 Virtudes de uma Mulher Digna de Ser Valorizada e Honrada",
+        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Lealdade inegociável e respeito na ausência", d: "Ela protege a honra do relacionamento e a sua imagem quando você não está por perto, cortando qualquer flerte pela raiz.", pro: false },
+          { t: "2. Paz emocional e serenidade no diálogo", d: "Em vez de criar tempestades por coisas pequenas, ela conversa com respeito, busca entendimento e traz calma para a sua rotina.", pro: false },
+          { t: "3. Gratidão e reconhecimento genuíno", d: "Ela valoriza seus esforços, celebra suas vitórias e demonstra apreço pelas atitudes simples do dia a dia.", pro: false },
+          { t: "4. Reciprocidade e espírito de parceria", d: "Ela soma na relação com cuidado, atenção, incentivo e disposição para construir junto, sem medir esforços.", pro: false },
+          { t: "5. Modéstia e discrição", d: "Não precisa expor o corpo ou a intimidade do casal na internet para buscar validação de estranhos.", pro: false },
+          { t: "6. Sabedoria financeira e simplicidade", d: "Sabe viver dentro da realidade, evita desperdícios e valoriza muito mais a presença e o caráter do que bens materiais.", pro: true },
+          { t: "7. Admiração e apoio ao propósito masculino", d: "Ela respeita sua missão, incentiva seu crescimento profissional e permanece firme ao seu lado nos momentos de dificuldade.", pro: true },
+          { t: "8. Coerência moral e princípios sólidos", d: "Mantém valores claros de honestidade, família e palavra honrada, independentemente da moda ou pressão do grupo.", pro: true },
+          { t: "9. Autocontrole e temperança", d: "Não se deixa dominar por impulsos, vícios, fofocas ou explosões de raiva; governa as próprias emoções com maturidade.", pro: true },
+          { t: "10. Vocação para construir um lar saudável", d: "Transforma a convivência em um ambiente de respeito mútuo, lealdade e crescimento contínuo para ambos.", pro: true }
+        ]
+      },
+      {
+        id: "resolvida",
+        phase: "ETAPA 3 • VALORIZAÇÃO DA VIRTUDE",
+        tab: "6. Parceira Resolvida",
+        title: "10 Vantagens da Parceira Financeiramente Resolvida e Sem Filhos",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Escolha por admiração, não por necessidade", d: "Quem paga as próprias contas escolhe estar ao seu lado por compatibilidade real, e não por busca de sustento.", pro: false },
+          { t: "2. Liberdade total de tempo e rotina", d: "Autonomia completa para viajar, mudar de planos ou ajustar horários sem depender de rotinas escolares ou babás.", pro: false },
+          { t: "3. Exclusividade de prioridade emocional", d: "Vocês ocupam o primeiro lugar na vida um do outro durante a construção e o amadurecimento do relacionamento.", pro: false },
+          { t: "4. Zero vínculo com ex-parceiros", d: "Ausência de ex-companheiros interferindo nas decisões, férias, finanças ou rotina doméstica do casal.", pro: false },
+          { t: "5. Construção conjunta do zero", d: "Oportunidade de viver todas as primeiras conquistas familiares no tempo planejado por ambos.", pro: false },
+          { t: "6. Segurança patrimonial e educação financeira", d: "Mulheres com conquistas próprias tendem a respeitar patrimônio, poupança e acordos financeiros claros.", pro: true },
+          { t: "7. Menor exposição a riscos jurídicos", d: "Sem risco de paternidade socioafetiva e com maior abertura natural para contratos de separação total de bens.", pro: true },
+          { t: "8. Alto poder de investimento e experiências", d: "Duas rendas estáveis sem dependentes multiplicam a capacidade de investir e aproveitar viagens e conforto.", pro: true },
+          { t: "9. Foco mútuo em evolução pessoal", d: "Ambos mantêm energia para carreira, saúde, estudos e projetos sem sobrecarga financeira precoce.", pro: true },
+          { t: "10. Ritmo saudável para conhecer o caráter", d: "Tempo tranquilo para testar a convivência em viagens e desafios antes de qualquer passo definitivo.", pro: true }
+        ]
+      },
+      {
+        id: "cultura",
+        phase: "ETAPA 3 • VALORIZAÇÃO DA VIRTUDE",
+        tab: "7. Filtro Cultural",
+        title: "10 Virtudes da Parceira com Repertório Artístico Elevado",
+        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Temperança e autocontrole", d: "Rejeitar conteúdos que exaltam excessos de bebida e impulsividade reflete equilíbrio emocional na vida real.", pro: false },
+          { t: "2. Valorização da lealdade", d: "Quem não consome letras que romantizam traição e desapego descartável tende a honrar compromissos.", pro: false },
+          { t: "3. Senso crítico e independência mental", d: "Não seguir cegamente a massa comercial demonstra personalidade própria e resistência à pressão social.", pro: false },
+          { t: "4. Profundidade emocional", d: "Apreciar boas composições exige escuta atenta e paciência, sinalizando mente aberta a diálogos profundos.", pro: false },
+          { t: "5. Respeito próprio e dignidade", d: "Preferir arte que valoriza a inteligência em vez da objetificação revela autoestima bem estruturada.", pro: false },
+          { t: "6. Ambiente doméstico mais sereno", d: "A trilha sonora diária molda o humor da casa; repertório elevado cria um lar calmo e inspirador.", pro: true },
+          { t: "7. Repertório para boas conversas", d: "O gosto por arte de qualidade costuma vir acompanhado de leitura, cinema e interesse por ideias.", pro: true },
+          { t: "8. Prazeres duradouros vs. dopamina rápida", d: "Demonstra capacidade de cultivar interesses de longo prazo em vez de buscar euforia passageira.", pro: true },
+          { t: "9. Frequência em ambientes saudáveis", d: "O gosto musical guia os lugares frequentados, favorecendo encontros culturais e intimistas em vez de caos.", pro: true },
+          { t: "10. Boa referência para futuros filhos", d: "Garante que eventuais filhos cresçam cercados de estímulos criativos, educativos e construtivos.", pro: true }
+        ]
+      },
+      {
+        id: "saida",
+        phase: "ETAPA 4 • POSTURA ESTOICA",
+        tab: "8. Saída Estratégica",
+        title: "10 Regras Estoicas para Encerrar Relações Tóxicas sem Culpa",
+        image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. Tenha limites inegociáveis definidos antes", d: "Decida friamente o que você jamais aceitará (desrespeito, mentira, manipulação) antes de se envolver emocionalmente.", pro: false },
+          { t: "2. Não caia na armadilha do 'custo afundado'", d: "O tempo que você já investiu em uma relação ruim não é motivo para continuar perdendo o resto da sua vida nela.", pro: false },
+          { t: "3. Acredite nos padrões, não nas promessas", d: "Se o comportamento tóxico se repete após conversas, o padrão já está revelado; desculpas sem mudança são apenas manipulação.", pro: false },
+          { t: "4. Nunca tente 'salvar' quem não quer mudar", d: "Você é parceiro, não terapeuta nem salvador. Assumir o caos emocional de outra pessoa destrói a sua paz.", pro: false },
+          { t: "5. Termine com firmeza, silêncio e dignidade", d: "Evite discussões intermináveis, ofensas ou tentativas de vingança. Comunique sua decisão com calma e afaste-se.", pro: false },
+          { t: "6. Bloqueie recaídas por carência", d: "A solidão temporária após um término é muito mais barata do que anos de desgaste emocional e prejuízo patrimonial.", pro: true },
+          { t: "7. Proteja-se contra provocações pós-término", d: "Não responda a provocações em mensagens ou redes sociais; mantenha registros seguros e postura irrepreensível.", pro: true },
+          { t: "8. Pratique o Amor Fati sobre o aprendizado", d: "Aceite o erro de julgamento sem se vitimizar, extraia a lição prática e fortaleça seus critérios para o futuro.", pro: true },
+          { t: "9. Canalize a energia para corpo, mente e trabalho", d: "Use o período pós-ruptura para treinar, estudar, organizar suas finanças e elevar seu próprio padrão.", pro: true },
+          { t: "10. Só volte a se relacionar quando estiver inteiro", d: "Nunca busque outra mulher para tampar o vazio de um término; entre em uma relação por escolha, nunca por carência.", pro: true }
+        ]
+      },
+      {
+        id: "filmes",
+        phase: "ETAPA 5 • REPERTÓRIO DE LUCIDEZ",
+        tab: "9. Filmes de Lucidez",
+        title: "10 Filmes que Trazem Lucidez sobre Relacionamentos",
+        image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. 500 Dias com Ela (2009)", d: "Mostra o erro de idealizar alguém e ignorar sinais claros dados desde o início por carência afetiva.", pro: false },
+          { t: "2. Garota Exemplar (2014)", d: "Um alerta extremo sobre manipulação psicológica, máscaras sociais e destruição de reputação.", pro: false },
+          { t: "3. História de um Casamento (2019)", d: "Retrata com crueza como um divórcio transforma afeto em disputa jurídica, financeira e de guarda.", pro: false },
+          { t: "4. Closer: Perto Demais (2004)", d: "Expõe a vaidade, a traição e os jogos de poder quando falta caráter e lealdade.", pro: false },
+          { t: "5. Kramer vs. Kramer (1979)", d: "Ilustra o impacto real das batalhas de guarda e responsabilidades parentais nos tribunais.", pro: false },
+          { t: "6. Ela / Her (2013)", d: "Ensina a diferenciar o amor por uma pessoa real da projeção criada para suprir a própria solidão.", pro: true },
+          { t: "7. Clube da Luta (1999)", d: "Crítica direta à perda de identidade masculina e à necessidade de propósito antes de buscar validação.", pro: true },
+          { t: "8. Foi Apenas um Sonho (2008)", d: "Mostra como o desalinhamento de valores transforma um casamento aparentemente perfeito em ruína.", pro: true },
+          { t: "9. Um Homem de Família (2000)", d: "Convida à reflexão sobre escolhas de vida, renúncias e o peso real de cada caminho.", pro: true },
+          { t: "10. A Caça / Jagten (2012)", d: "Demonstra como uma falsa acusação pode destruir um homem íntegro, reforçando a prudência.", pro: true }
+        ]
+      },
+      {
+        id: "musicas",
+        phase: "ETAPA 5 • REPERTÓRIO DE LUCIDEZ",
+        tab: "10. Músicas Estoicas",
+        title: "10 Músicas Internacionais com Mentalidade Estoica",
+        image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
+        items: [
+          { t: "1. The Unforgiven — Metallica", d: "Sobre não se submeter à opinião alheia e preservar a própria integridade diante da pressão social.", pro: false },
+          { t: "2. Invictus — Virgin Steele", d: "Baseada no poema clássico: 'Eu sou o mestre do meu destino, eu sou o capitão da minha alma'.", pro: false },
+          { t: "3. Nothing Else Matters — Metallica", d: "Foco nos próprios princípios, confiança interior e indiferença ao ruído externo.", pro: false },
+          { t: "4. In the End — Linkin Park", d: "Lembra da impermanência das coisas e de não depositar sua paz em resultados fora do seu controle.", pro: false },
+          { t: "5. The Sound of Silence — Disturbed", d: "Um convite à sobriedade mental, ao silêncio reflexivo e à lucidez diante da superficialidade.", pro: false },
+          { t: "6. Time — Hans Zimmer", d: "Instrumental contemplativo que remete ao Memento Mori e ao valor insubstituível do tempo.", pro: true },
+          { t: "7. Experience — Ludovico Einaudi", d: "Transmite serenidade, aceitação do fluxo da vida (Amor Fati) e clareza emocional.", pro: true },
+          { t: "8. Hold On — Tom Waits", d: "Trata da resistência silenciosa, paciência nas adversidades e firmeza de caráter.", pro: true },
+          { t: "9. My Way — Frank Sinatra", d: "Celebra a responsabilidade total pelas próprias escolhas, sem vitimismo ou arrependimento.", pro: true },
+          { t: "10. Now We Are Free — Hans Zimmer & Lisa Gerrard", d: "Simboliza o dever cumprido com honra e a paz de espírito acima das circunstâncias.", pro: true }
+        ]
+      }
+    ];
+
+    let activeModuleIndex = 0;
+    let isUnlocked = localStorage.getItem("w_estoico_unlocked") === "true";
+
+    function updateUnlockUI() {
+      const badge = document.getElementById("statusBadge");
+      const box = document.getElementById("unlockBox");
+      if (isUnlocked) {
+        badge.textContent = "PACOTE COMPLETO ATIVO • 100 DICAS LIBERADAS";
+        badge.classList.add("unlocked");
+        box.style.display = "none";
+      }
+    }
+
+    function validateCode() {
+      const input = document.getElementById("codeInput").value.trim().toUpperCase();
+      const msg = document.getElementById("feedbackMsg");
+      if (input === ACCESS_CODE) {
+        isUnlocked = true;
+        localStorage.setItem("w_estoico_unlocked", "true");
+        msg.style.color = "#6ee7a8";
+        msg.textContent = "Código validado! Todos os 10 módulos foram desbloqueados.";
+        updateUnlockUI();
+        renderModule();
+      } else {
+        msg.style.color = "#ff7b7b";
+        msg.textContent = "Código inválido. Solicite seu código pelo WhatsApp acima.";
+      }
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = MODULES.map((m, i) => `
+        <button class="tab ${i === activeModuleIndex ? 'active' : ''}" onclick="selectModule(${i})">${m.tab}</button>
+      `).join("");
+    }
+
+    function selectModule(index) {
+      activeModuleIndex = index;
+      renderTabs();
+      renderModule();
+    }
+
+    function renderModule() {
+      const mod = MODULES[activeModuleIndex];
+      const view = document.getElementById("moduleView");
+      const cardsHTML = mod.items.map(item => {
+        const locked = item.pro && !isUnlocked;
+        return `
+          <div class="card">
+            <div class="card-header">
+              <span class="${item.pro ? 'badge-pro' : 'badge-free'}">${item.pro ? 'EXCLUSIVO PACOTE' : 'GRATUITO'}</span>
+            </div>
+            <h4>${item.t}</h4>
+            ${locked ? `
+              <div class="locked-overlay">
+                <p>Conteúdo bloqueado. Libere todos os 50 insights exclusivos dos 10 módulos por R$ 29,90 (pagamento único).</p>
+                <a target="_blank" href="${WHATS_LINK}">Desbloquear no WhatsApp (R$ 29,90)</a>
+              </div>
+            ` : `<p>${item.d}</p>`}
+          </div>
+        `;
+      }).join("");
+
+      view.innerHTML = `
+        <div class="module-banner" style="background-image: url('${mod.image}')">
+          <div class="module-banner-content">
+            <span>${mod.phase} • Módulo ${activeModuleIndex + 1} de ${MODULES.length}</span>
+            <h3>${mod.title}</h3>
+          </div>
+        </div>
+        ${cardsHTML}
+      `;
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    updateUnlockUI();
+    renderTabs();
+    renderModule();
+  </script>
+</body>
+</html>

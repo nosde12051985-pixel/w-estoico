@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b0b0c"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#d4af37" stroke-width="14"/>
+  <path d="M160 150 h192 v24 h-16 v164 h16 v24 H160 v-24 h16 V174 h-16 z" fill="none" stroke="#d4af37" stroke-width="12"/>
+  <line x1="212" y1="174" x2="212" y2="338" stroke="#d4af37" stroke-width="10"/>
+  <line x1="256" y1="174" x2="256" y2="338" stroke="#d4af37" stroke-width="10"/>
+  <line x1="300" y1="174" x2="300" y2="338" stroke="#d4af37" stroke-width="10"/>
+  <text x="256" y="425" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="38" font-weight="bold" letter-spacing="4">W_ESTOICO</text>
+</svg>
